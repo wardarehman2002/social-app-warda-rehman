@@ -20,7 +20,7 @@ export default function FeedPage() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search posts..."
-        className="mb-6 w-full rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+        className="mb-6 w-full rounded-xl border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
       />
 
       {posts.length === 0 && (

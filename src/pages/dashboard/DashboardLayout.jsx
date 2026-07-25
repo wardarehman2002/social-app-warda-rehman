@@ -18,7 +18,7 @@ export default function DashboardLayout() {
               to={link.to}
               className={({ isActive }) =>
                 clsx(
-                  'whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                  'whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                   isActive
                     ? 'bg-primary-600 text-white'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'

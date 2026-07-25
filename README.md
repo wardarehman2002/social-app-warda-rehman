@@ -185,3 +185,44 @@ Building SocialApp taught me how to design a real data model from scratch and ke
 
 https://www.loom.com/share/671b7cfdfc8a4978b98a72046c50419e 
 
+
+---
+
+# Assignment 2 — Friends, Real-Time Chat & AI
+
+Built on top of the SocialApp above. All Assignment 1 features stay unchanged; this section covers what was added.
+
+## Assignment 2 Features
+
+- **Friend System** — People You May Know suggestions (sorted by relationship), send/accept/reject/cancel friend requests, a Friends list with Message/Unfriend, and a notification badge on the navbar.
+- **Real-Time One-to-One Chat** — text, image and video messages, auto-scrolling message list, unread counts, and live delivery across two browser tabs via the native `storage` event — no backend, no WebSockets.
+- **AI Integration (OpenAI `gpt-4o-mini`)** — an AI writing assistant on Create/Edit Post, an AI comment suggester on Post Detail, an AI bio optimiser on Profile Settings, and two chat AI modes: reply suggestion chips (always on) and full auto-reply on the user's behalf (opt-in only).
+
+## AI Features — how each one uses the OpenAI API
+
+| Feature | Where | What it does |
+|---|---|---|
+| Post writing assistant | Create/Edit Post | User types a short idea → AI returns a ready-to-edit post description (JSON response, under 280 chars). |
+| Comment suggestion | Post Detail | Reads the post's description and suggests one short, relevant comment the user can edit before posting. |
+| Bio optimisation | Profile Settings | Reads the user's current name/bio/location and returns a polished bio under 150 characters. |
+| Chat reply chips (Mode 1) | Chat | Reads the last 5 messages of the conversation and returns 3 short reply options as clickable chips. Fails silently if the API call errors. |
+| Chat auto-reply (Mode 2) | Chat | Opt-in only. When enabled, the AI replies to incoming messages on the user's behalf after a short delay, marked with a ✨ icon. |
+
+Every AI call goes through `src/hooks/useAI.js`, which wraps a single shared client in `src/lib/openai.js`. All calls use `gpt-4o-mini` with `max_tokens: 300`, and every call is wrapped in try/catch so a failed request never crashes the app.
+
+## Real-Time Chat Architecture
+
+There is no backend, so real-time delivery is simulated using the browser's built-in `storage` event: whenever one tab writes to `localStorage`, every **other** tab on the same origin fires a `storage` event automatically. Each chat-related component subscribes to this event in a `useEffect` (see `useStorageListener` in `src/hooks/useChat.js`), re-reads the relevant data from `localStorage`, and updates its state — so two users chatting in two separate tabs see messages appear instantly. Because the native event does not fire in the *same* tab that wrote the data, the sender's own tab manually dispatches a matching `StorageEvent` right after sending, so the sender's UI (sidebar, unread badges) also updates immediately. The listener is always cleaned up with `removeEventListener` in the `useEffect` return function to avoid memory leaks.
+
+## How to Set Up the API Key
+
+1. Copy the example env file: `cp .env.example .env`
+2. Open `.env` and paste your own OpenAI API key: `VITE_OPENAI_API_KEY=sk-...`
+3. `.env` is already listed in `.gitignore` — it is **never** committed to GitHub.
+4. Restart `npm run dev` after adding the key so Vite picks up the new environment variable.
+
+> **Note:** the AI features (post assistant, comment suggestion, bio optimiser, chat suggestions/auto-reply) require a valid OpenAI API key to function. Without one, the rest of the app (auth, feed, posts, friends, real-time chat) works normally — only the AI calls will fail gracefully with an on-screen error message.
+
+## Assignment 2 Screenshots
+
+_Add at least 4 screenshots here before submitting: People page, a chat conversation with AI reply chips visible, the AI post-generation panel in action, and AI auto-reply mode active with the banner showing._

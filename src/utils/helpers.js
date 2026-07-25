@@ -33,6 +33,18 @@ export function formatJoinDate(isoString) {
   })}`;
 }
 
+/** "10:32 AM" - used for chat message timestamps. */
+export function formatTime(isoString) {
+  if (!isoString) return '';
+  return new Date(isoString).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+}
+
+/** Cut a string down to `max` characters, adding "..." if it was longer. */
+export function truncate(str = '', max = 60) {
+  if (str.length <= max) return str;
+  return `${str.slice(0, max).trim()}...`;
+}
+
 /** Read a File object and resolve with a base64 data URL. */
 export function fileToBase64(file) {
   return new Promise((resolve, reject) => {

@@ -41,7 +41,7 @@ export default function PostDetailPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
-      <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <article className="rounded-2xl border border-gray-100 bg-white p-5 shadow-soft dark:border-gray-700 dark:bg-gray-800">
         <div className="mb-4 flex items-center gap-3">
           <Link to={`/profile/${author?.id}`}>
             <Avatar src={author?.avatar} name={author?.name} size="md" />
@@ -67,7 +67,7 @@ export default function PostDetailPage() {
           <img
             src={post.image}
             alt="Post attachment"
-            className="mb-4 w-full rounded-lg object-cover"
+            className="mb-4 w-full rounded-xl object-cover"
           />
         )}
 
@@ -78,7 +78,7 @@ export default function PostDetailPage() {
           onToggleLike={handleToggleLike}
         />
 
-        <CommentSection postId={post.id} />
+        <CommentSection postId={post.id} postDescription={post.description} />
       </article>
 
       <button

@@ -5,9 +5,9 @@ import Button from '../ui/Button';
 
 export default function ProfileHeader({ user, isOwner }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft dark:border-gray-700 dark:bg-gray-800">
       <div
-        className="h-40 w-full bg-gradient-to-r from-primary-400 to-primary-600 sm:h-56"
+        className="h-40 w-full bg-gradient-to-r from-primary-500 via-primary-600 to-accent-500 sm:h-56"
         style={
           user.coverImage
             ? {

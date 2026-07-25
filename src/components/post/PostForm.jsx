@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { fileToBase64 } from '../../utils/helpers';
 import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
+import AIPostAssistant from '../ai/AIPostAssistant';
 
 const MAX_CHARS = 500;
 
@@ -60,6 +61,8 @@ export default function PostForm({ initialData = null, onSave, isSaving = false 
 
   return (
     <form className="space-y-5">
+      <AIPostAssistant onUseContent={(text) => setValue('description', text)} />
+
       <div>
         <Textarea
           label="Description"
@@ -86,14 +89,14 @@ export default function PostForm({ initialData = null, onSave, isSaving = false 
           type="file"
           accept="image/*"
           onChange={handleImageChange}
-          className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-primary-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100 dark:text-gray-300"
+          className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-xl file:border-0 file:bg-primary-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100 dark:text-gray-300"
         />
         {imagePreview && (
           <div className="relative mt-3 inline-block">
             <img
               src={imagePreview}
               alt="Preview"
-              className="max-h-64 rounded-lg object-cover"
+              className="max-h-64 rounded-xl object-cover"
             />
             <button
               type="button"

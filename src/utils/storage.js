@@ -8,6 +8,10 @@ const KEYS = {
   COMMENTS: 'comments',
   LIKES: 'likes',
   CURRENT_USER: 'currentUser',
+  // ---- Assignment 2 ----
+  FRIEND_REQUESTS: 'friendRequests',
+  MESSAGES: 'messages',
+  AI_SETTINGS: 'aiSettings',
 };
 
 /** Generate a unique id like "post_1737012345678_ab12c" */
@@ -89,6 +93,30 @@ export const storage = {
       console.error('storage: failed to clear currentUser', err);
       return false;
     }
+  },
+
+  // ---- Assignment 2: friend requests ----
+  getFriendRequests() {
+    return safeGet(KEYS.FRIEND_REQUESTS, []);
+  },
+  setFriendRequests(requests) {
+    return safeSet(KEYS.FRIEND_REQUESTS, requests);
+  },
+
+  // ---- Assignment 2: chat messages ----
+  getMessages() {
+    return safeGet(KEYS.MESSAGES, []);
+  },
+  setMessages(messages) {
+    return safeSet(KEYS.MESSAGES, messages);
+  },
+
+  // ---- Assignment 2: per-user AI settings ----
+  getAiSettings() {
+    return safeGet(KEYS.AI_SETTINGS, {});
+  },
+  setAiSettings(settings) {
+    return safeSet(KEYS.AI_SETTINGS, settings);
   },
 };
 

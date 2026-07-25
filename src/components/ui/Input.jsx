@@ -20,7 +20,7 @@ const Input = forwardRef(function Input(
         ref={ref}
         type={type}
         className={clsx(
-          'w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors',
+          'w-full rounded-xl border px-3 py-2 text-sm outline-none transition-colors',
           'bg-white dark:bg-gray-800 dark:text-gray-100',
           'focus:ring-2 focus:ring-primary-500',
           error

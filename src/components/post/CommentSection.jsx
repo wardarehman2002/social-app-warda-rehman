@@ -6,8 +6,9 @@ import { useAuth } from '../../hooks/useAuth';
 import { usePosts } from '../../hooks/usePosts';
 import Avatar from '../ui/Avatar';
 import Button from '../ui/Button';
+import AICommentSuggest from '../ai/AICommentSuggest';
 
-export default function CommentSection({ postId }) {
+export default function CommentSection({ postId, postDescription }) {
   const { currentUser, isAuthenticated } = useAuth();
   const { getCommentsForPost, addComment, deleteComment } = usePosts();
 
@@ -50,7 +51,7 @@ export default function CommentSection({ postId }) {
               <Link to={`/profile/${comment.authorId}`}>
                 <Avatar src={author?.avatar} name={author?.name} size="sm" />
               </Link>
-              <div className="flex-1 rounded-lg bg-gray-50 px-3 py-2 dark:bg-gray-700/60">
+              <div className="flex-1 rounded-xl bg-gray-50 px-3 py-2 dark:bg-gray-700/60">
                 <div className="flex items-center justify-between">
                   <Link
                     to={`/profile/${comment.authorId}`}
@@ -97,17 +98,22 @@ export default function CommentSection({ postId }) {
       </div>
 
       {isAuthenticated ? (
-        <form onSubmit={handleAddComment} className="mt-4 flex gap-2">
+        <>
+          <div className="mt-4">
+            <AICommentSuggest postDescription={postDescription} onSuggestion={setText} />
+          </div>
+          <form onSubmit={handleAddComment} className="mt-2 flex gap-2">
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Write a comment..."
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+            className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           />
           <Button type="submit" size="sm">
             Post
           </Button>
-        </form>
+          </form>
+        </>
       ) : (
         <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
           <Link to="/login" className="font-medium text-primary-600 hover:underline">

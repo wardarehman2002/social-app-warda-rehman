@@ -6,6 +6,7 @@ import Input from '../../components/ui/Input';
 import Textarea from '../../components/ui/Textarea';
 import Button from '../../components/ui/Button';
 import Avatar from '../../components/ui/Avatar';
+import AIProfileOptimize from '../../components/ai/AIProfileOptimize';
 
 const MAX_BIO = 150;
 
@@ -18,6 +19,7 @@ export default function ProfileSettings() {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
@@ -28,6 +30,8 @@ export default function ProfileSettings() {
   });
 
   const bio = watch('bio') || '';
+  const name = watch('name') || '';
+  const location = watch('location') || '';
 
   async function handleAvatarChange(e) {
     const file = e.target.files?.[0];
@@ -53,7 +57,7 @@ export default function ProfileSettings() {
       </h1>
 
       {successMessage && (
-        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200">
+        <p className="mb-4 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200">
           {successMessage}
         </p>
       )}
@@ -69,7 +73,7 @@ export default function ProfileSettings() {
               type="file"
               accept="image/*"
               onChange={handleAvatarChange}
-              className="block text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-primary-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100 dark:text-gray-300"
+              className="block text-sm text-gray-600 file:mr-3 file:rounded-xl file:border-0 file:bg-primary-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100 dark:text-gray-300"
             />
           </div>
         </div>
@@ -90,6 +94,14 @@ export default function ProfileSettings() {
           <p className="mt-1 text-right text-xs text-gray-400">
             {bio.length} / {MAX_BIO} characters
           </p>
+          <div className="mt-2">
+            <AIProfileOptimize
+              name={name}
+              bio={bio}
+              location={location}
+              onUseSuggestion={(text) => setValue('bio', text)}
+            />
+          </div>
         </div>
 
         <Input label="Location" {...register('location')} />

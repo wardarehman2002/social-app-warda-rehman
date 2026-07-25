@@ -7,48 +7,64 @@ const SIZE_CLASSES = {
   lg: 'h-20 w-20 text-2xl',
 };
 
-// A small fixed palette so the same name always gets the same colour.
-const COLORS = [
-  'bg-red-400',
-  'bg-orange-400',
-  'bg-amber-400',
-  'bg-emerald-400',
-  'bg-teal-400',
-  'bg-sky-400',
-  'bg-indigo-400',
-  'bg-purple-400',
-  'bg-pink-400',
+// A small fixed palette of gradients so the same name always gets the same colour.
+const GRADIENTS = [
+  'from-red-400 to-rose-500',
+  'from-orange-400 to-amber-500',
+  'from-amber-400 to-yellow-500',
+  'from-emerald-400 to-teal-500',
+  'from-teal-400 to-cyan-500',
+  'from-sky-400 to-blue-500',
+  'from-indigo-400 to-primary-500',
+  'from-primary-400 to-purple-500',
+  'from-pink-400 to-rose-500',
 ];
 
-function colorForName(name = '') {
+function gradientForName(name = '') {
   const code = name.charCodeAt(0) || 0;
-  return COLORS[code % COLORS.length];
+  return GRADIENTS[code % GRADIENTS.length];
 }
 
-export default function Avatar({ src, name = '', size = 'md', className = '' }) {
+/**
+ * src / name / size — same API as Assignment 1.
+ * online — optional (Assignment 2): draws a small green dot for chat/friends.
+ */
+export default function Avatar({ src, name = '', size = 'md', online, className = '' }) {
   const sizeClass = SIZE_CLASSES[size] || SIZE_CLASSES.md;
 
-  if (src) {
-    return (
-      <img
-        src={src}
-        alt={name || 'avatar'}
-        className={clsx(sizeClass, 'rounded-full object-cover', className)}
-      />
-    );
-  }
-
-  return (
+  const inner = src ? (
+    <img
+      src={src}
+      alt={name || 'avatar'}
+      className={clsx(sizeClass, 'rounded-full border-2 border-white object-cover dark:border-gray-800', className)}
+    />
+  ) : (
     <div
       className={clsx(
         sizeClass,
-        colorForName(name),
-        'flex items-center justify-center rounded-full font-semibold text-white',
+        'bg-gradient-to-br',
+        gradientForName(name),
+        'flex items-center justify-center rounded-full font-semibold text-white shadow-soft',
         className
       )}
       aria-label={name || 'user'}
     >
       {getInitial(name)}
     </div>
+  );
+
+  if (online === undefined) return inner;
+
+  return (
+    <span className="relative inline-block">
+      {inner}
+      <span
+        className={clsx(
+          'absolute bottom-0 right-0 block rounded-full border-2 border-white dark:border-gray-800',
+          size === 'lg' ? 'h-4 w-4' : 'h-2.5 w-2.5',
+          online ? 'bg-emerald-500' : 'bg-gray-300 dark:bg-gray-600'
+        )}
+      />
+    </span>
   );
 }

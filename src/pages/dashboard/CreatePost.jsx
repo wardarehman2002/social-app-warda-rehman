@@ -33,7 +33,7 @@ export default function CreatePost() {
       <h1 className="mb-4 text-xl font-bold text-gray-900 dark:text-gray-100">Create Post</h1>
 
       {successMessage && (
-        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200">
+        <p className="mb-4 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200">
           {successMessage}
         </p>
       )}

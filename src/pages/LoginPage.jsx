@@ -46,7 +46,7 @@ export default function LoginPage() {
       </h1>
 
       {infoMessage && (
-        <p className="mb-4 rounded-lg bg-primary-50 px-3 py-2 text-center text-sm text-primary-700 dark:bg-primary-900 dark:text-primary-200">
+        <p className="mb-4 rounded-xl bg-primary-50 px-3 py-2 text-center text-sm text-primary-700 dark:bg-primary-900 dark:text-primary-200">
           {infoMessage}
         </p>
       )}

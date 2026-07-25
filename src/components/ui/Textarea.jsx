@@ -16,7 +16,7 @@ const Textarea = forwardRef(function Textarea(
         ref={ref}
         rows={rows}
         className={clsx(
-          'w-full resize-none rounded-lg border px-3 py-2 text-sm outline-none transition-colors',
+          'w-full resize-none rounded-xl border px-3 py-2 text-sm outline-none transition-colors',
           'bg-white dark:bg-gray-800 dark:text-gray-100',
           'focus:ring-2 focus:ring-primary-500',
           error

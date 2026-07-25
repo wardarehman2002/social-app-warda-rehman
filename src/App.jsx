@@ -19,6 +19,12 @@ const CreatePost = lazy(() => import('./pages/dashboard/CreatePost'));
 const EditPost = lazy(() => import('./pages/dashboard/EditPost'));
 const ProfileSettings = lazy(() => import('./pages/dashboard/ProfileSettings'));
 
+// ---- Assignment 2 ----
+const PeoplePage = lazy(() => import('./pages/PeoplePage'));
+const FriendRequestsPage = lazy(() => import('./pages/FriendRequestsPage'));
+const FriendsPage = lazy(() => import('./pages/FriendsPage'));
+const ChatPage = lazy(() => import('./pages/ChatPage'));
+
 function PageSpinner() {
   return (
     <div className="flex items-center justify-center py-24">
@@ -55,6 +61,13 @@ export default function App() {
               <Route path="edit/:postId" element={<EditPost />} />
               <Route path="settings" element={<ProfileSettings />} />
             </Route>
+
+            {/* ---- Assignment 2 ---- */}
+            <Route path="/people" element={<RequireAuth><PeoplePage /></RequireAuth>} />
+            <Route path="/requests" element={<RequireAuth><FriendRequestsPage /></RequireAuth>} />
+            <Route path="/friends" element={<RequireAuth><FriendsPage /></RequireAuth>} />
+            <Route path="/chat" element={<RequireAuth><ChatPage /></RequireAuth>} />
+            <Route path="/chat/:userId" element={<RequireAuth><ChatPage /></RequireAuth>} />
 
             <Route path="/404" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />

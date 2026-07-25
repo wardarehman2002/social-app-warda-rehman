@@ -49,7 +49,7 @@ export default function PostCard({ post }) {
   return (
     <article
       onClick={goToDetail}
-      className="cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+      className="cursor-pointer rounded-2xl border border-gray-100 bg-white p-4 shadow-soft transition-shadow hover:shadow-card dark:border-gray-700 dark:bg-gray-800"
     >
       <div className="mb-3 flex items-center gap-3" onClick={goToProfile}>
         <Avatar src={author?.avatar} name={author?.name} size="md" />
@@ -71,7 +71,7 @@ export default function PostCard({ post }) {
         <img
           src={post.image}
           alt="Post attachment"
-          className="mb-3 max-h-96 w-full rounded-lg object-cover"
+          className="mb-3 max-h-96 w-full rounded-xl object-cover"
         />
       )}
 

@@ -37,7 +37,7 @@ export default function PostsDashboard() {
 
   if (posts.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center text-gray-500 dark:border-gray-600 dark:text-gray-400">
+      <div className="rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-500 dark:border-gray-600 dark:text-gray-400">
         You haven't created any posts yet. Create your first post!
       </div>
     );
@@ -50,7 +50,7 @@ export default function PostsDashboard() {
       {posts.map((post) => (
         <div
           key={post.id}
-          className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-soft dark:border-gray-700 dark:bg-gray-800 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex items-center gap-2">

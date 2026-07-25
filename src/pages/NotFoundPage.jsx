@@ -9,7 +9,7 @@ export default function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="mt-6 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"
+        className="mt-6 rounded-xl bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"
       >
         Go back home
       </Link>
