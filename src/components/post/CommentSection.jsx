@@ -103,15 +103,15 @@ export default function CommentSection({ postId, postDescription }) {
             <AICommentSuggest postDescription={postDescription} onSuggestion={setText} />
           </div>
           <form onSubmit={handleAddComment} className="mt-2 flex gap-2">
-          <input
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Write a comment..."
-            className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
-          />
-          <Button type="submit" size="sm">
-            Post
-          </Button>
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Write a comment..."
+              className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+            />
+            <Button type="submit" size="sm">
+              Post
+            </Button>
           </form>
         </>
       ) : (
