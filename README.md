@@ -206,7 +206,7 @@ Built on top of the SocialApp above. All Assignment 1 features stay unchanged; t
 | Comment suggestion | Post Detail | Reads the post's description and suggests one short, relevant comment the user can edit before posting. |
 | Bio optimisation | Profile Settings | Reads the user's current name/bio/location and returns a polished bio under 150 characters. |
 | Chat reply chips (Mode 1) | Chat | Reads the last 5 messages of the conversation and returns 3 short reply options as clickable chips. Fails silently if the API call errors. |
-| Chat auto-reply (Mode 2) | Chat | Opt-in only. When enabled, the AI replies to incoming messages on the user's behalf after a short delay, marked with a ✨ icon. |
+| Chat auto-reply (Mode 2) | Chat | Opt-in only. When enabled, the AI replies to incoming messages on the user's behalf after a short delay. |
 
 Every AI call goes through `src/hooks/useAI.js`, which wraps a single shared client in `src/lib/openai.js`. All calls use `gpt-4o-mini` with `max_tokens: 300`, and every call is wrapped in try/catch so a failed request never crashes the app.
 
@@ -225,4 +225,4 @@ There is no backend, so real-time delivery is simulated using the browser's buil
 
 ## Assignment 2 Screenshots
 
-_Add at least 4 screenshots here before submitting: People page, a chat conversation with AI reply chips visible, the AI post-generation panel in action, and AI auto-reply mode active with the banner showing._
+_Add 4 screenshots here: People page, a chat conversation with AI reply chips visible, the AI post-generation panel in action, and AI auto-reply mode active with the banner showing._
